@@ -13,8 +13,8 @@ window.KontauCart = (function () {
   var BOOKS = window.KONTAU_BOOKS || [];
   var STORAGE_KEY = 'kontau.cart.v1';
 
-  // GANTI: nomor WhatsApp tujuan pesanan (format internasional, tanpa +)
-  var ORDER_WHATSAPP = '620000000000';
+  // Nomor WhatsApp tujuan pesanan (diisi dari pengaturan situs via window.KONTAU_ORDER_WHATSAPP).
+  var ORDER_WHATSAPP = window.KONTAU_ORDER_WHATSAPP || '620000000000';
 
   /* ---------- util ---------- */
   function esc(value) {
@@ -46,15 +46,10 @@ window.KontauCart = (function () {
     return null;
   }
 
-  /* Halaman judul berada di katalog/<slug>.html. Dari dalam folder itu
-     tautannya cukup nama berkas; dari halaman root perlu prefiks katalog/. */
-  function inKatalogFolder() {
-    return /\/katalog\//.test(window.location.pathname);
-  }
-
+  /* URL halaman judul datang dari server (book.url, root-relative).
+     Fallback untuk tautan lama: /katalog/<slug>. */
   function urlFor(book) {
-    var prefix = inKatalogFolder() ? '' : 'katalog/';
-    return prefix + encodeURIComponent(book.slug || book.id) + '.html';
+    return book.url || ('/katalog/' + encodeURIComponent(book.slug || book.id));
   }
 
   /* ---------- penyimpanan ---------- */

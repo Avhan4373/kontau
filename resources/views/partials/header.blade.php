@@ -11,15 +11,30 @@
         <li><a href="/tentang" @if(request()->is('tentang'))aria-current="page"@endif>Tentang</a></li>
         <li><a href="/katalog" @if(request()->is('katalog', 'katalog/*'))aria-current="page"@endif>Katalog</a></li>
         {{-- GANTI: arahkan ke URL OJS saat Jurnal KONTAU online --}}
-        <li><a href="{{ \App\Models\Setting::get('journal_url') ?: '/katalog#jurnal' }}">Jurnal</a></li>
+        <li><a href="{{ setting('journal_url') ?: '/katalog#jurnal' }}">Jurnal</a></li>
         <li><a href="/#kontak">Kontak</a></li>
       </ul>
     </nav>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-      <span class="nav-toggle-bar" aria-hidden="true"></span>
-      <span class="nav-toggle-bar" aria-hidden="true"></span>
-      <span class="visually-hidden">Buka menu</span>
-    </button>
+    @if (request()->routeIs('catalog.*'))
+      <div class="header-right">
+        <button class="cart-toggle" id="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-panel" aria-label="Keranjang pesanan">
+          <span class="cart-toggle-label">Keranjang</span>
+          <span class="cart-badge" id="cart-count" hidden>0</span>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Buka menu</span>
+        </button>
+      </div>
+    @else
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Buka menu</span>
+      </button>
+    @endif
   </div>
 </header>

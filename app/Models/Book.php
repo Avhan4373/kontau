@@ -47,4 +47,28 @@ class Book extends Model
     {
         return '/katalog/' . $this->slug;
     }
+
+    /**
+     * Bentuk data untuk katalog.js / cart.js / cover.js (window.KONTAU_BOOKS).
+     */
+    public function catalogData(): array
+    {
+        return [
+            'id' => $this->id,
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'author' => $this->author,
+            'kind' => $this->kind,
+            'category' => $this->category,
+            'field' => $this->field,
+            'year' => $this->year,
+            'price' => $this->price,
+            'oldPrice' => $this->old_price,
+            'isbn' => $this->isbn,
+            'cover' => $this->cover_variant,
+            'note' => $this->note,
+            'synopsis' => $this->synopsis,
+            'url' => $this->url(),
+        ];
+    }
 }

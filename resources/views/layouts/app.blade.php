@@ -34,6 +34,6 @@
   @include('partials.footer')
 
   <script src="{{ asset_v('assets/js/main.js') }}"></script>
-  @yield('scripts')
+  @stack('scripts')
 </body>
 </html>
