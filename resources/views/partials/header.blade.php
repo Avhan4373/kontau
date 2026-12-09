@@ -1,7 +1,15 @@
 <header class="site-header" id="top">
+  @php
+    $logo = setting('site_logo') ?: \App\Models\Section::query()
+      ->where('page', 'beranda')->where('key', 'tentang')->value('image');
+  @endphp
   <div class="wrap header-inner">
     <a class="wordmark" href="/" aria-label="Kontau Publishing — beranda">
-      <span class="wordmark-mark" aria-hidden="true">K</span>
+      @if ($logo)
+        <img class="wordmark-logo" src="{{ media_v($logo) }}" alt="Logo Kontau Publishing" width="40" height="40">
+      @else
+        <span class="wordmark-mark" aria-hidden="true">K</span>
+      @endif
       <span class="wordmark-text">Kontau <em>Publishing</em></span>
     </a>
 

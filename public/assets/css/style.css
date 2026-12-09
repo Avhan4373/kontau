@@ -208,6 +208,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .wordmark-mark {
   display: none;
 }
+.wordmark-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-right: 10px;
+  flex-shrink: 0;
+  mix-blend-mode: multiply;
+}
 .wordmark-text {
   font-family: var(--serif);
   font-size: 1.3rem;
@@ -665,6 +674,8 @@ html.js .reveal.is-visible {
 
 @media (max-width: 900px) {
   .header-inner { height: 68px; gap: 16px; }
+  .wordmark-logo { width: 48px; height: 48px; margin-right: 8px; }
+  .wordmark-text { font-size: 1.12rem; }
   .nav {
     position: absolute;
     top: 68px;

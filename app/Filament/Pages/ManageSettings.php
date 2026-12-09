@@ -75,6 +75,11 @@ class ManageSettings extends Page
                     ->columns(2),
                 Section::make('Jurnal & Meta')
                     ->schema([
+                        FileUpload::make('site_logo')
+                            ->label('Logo (header)')
+                            ->image()
+                            ->disk('public')
+                            ->directory('site'),
                         TextInput::make('journal_url')->label('URL jurnal OJS')->url()
                             ->helperText('Kosongkan bila belum ada.'),
                         TextInput::make('site_url')->label('URL situs')->url(),

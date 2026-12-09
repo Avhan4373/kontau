@@ -15,3 +15,15 @@ it('tetap rapi saat DB kosong', function () {
 
     $this->get('/')->assertOk();
 });
+
+it('menampilkan logo di header', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    \Illuminate\Support\Facades\Storage::disk('public')->put('site/logo.jpg', 'dummy');
+
+    \App\Models\Setting::updateOrCreate(['key' => 'site_logo'], ['value' => 'site/logo.jpg']);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('class="wordmark-logo"', false)
+        ->assertSee('/storage/site/logo.jpg', false);
+});
