@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -16,3 +17,13 @@ Route::get('/katalog/{slug}.html', fn (string $slug) => redirect('/katalog/' . $
 Route::get('/katalog/{slug}', [CatalogController::class, 'show'])
     ->where('slug', '[A-Za-z0-9\-]+')
     ->name('catalog.show');
+
+Route::get('/blog', [PostController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [PostController::class, 'show'])
+    ->where('slug', '[A-Za-z0-9\-]+')
+    ->name('blog.show');
+
+// URL tanggal lama dari situs statis: /YYYY/MM/DD/<slug>/ → /blog/<slug> (301).
+Route::get('/{year}/{month}/{day}/{slug}', [PostController::class, 'legacy'])
+    ->where(['year' => '\d{4}', 'month' => '\d{2}', 'day' => '\d{2}', 'slug' => '[A-Za-z0-9\-]+'])
+    ->name('blog.legacy');
