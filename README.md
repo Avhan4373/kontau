@@ -30,6 +30,7 @@ Buka `http://127.0.0.1:8000`, panel admin di `/admin`.
 Unit: `deploy/kontau-cms.service` → `php artisan serve --host=127.0.0.1 --port=8000`.
 
 ```bash
+php artisan filament:assets   # CSS/JS Filament (tidak disimpan di git)
 php artisan storage:link
 php artisan migrate --force
 php artisan optimize
@@ -37,6 +38,8 @@ systemctl --user daemon-reload
 systemctl --user disable --now kontau-site   # server static lama
 systemctl --user enable --now kontau-cms
 ```
+
+Di shared hosting, web root domain perlu symlink: `index.php`, `.htaccess`, `assets`, `storage`, `css`, `js`, `fonts` → ke folder `public/` (dan `storage/app/public`) aplikasi. Jalankan ulang `php artisan filament:assets` bila aset admin hilang setelah deploy.
 
 Cloudflare Tunnel tidak berubah (`demo.avhanapp.my.id` → `127.0.0.1:8000`).
 
