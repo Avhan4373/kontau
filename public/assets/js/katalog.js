@@ -138,8 +138,7 @@
     if (chipsWrap) {
       var chips = [
         '<button class="chip is-active" type="button" data-filter="semua" aria-pressed="true">Semua</button>',
-        '<button class="chip" type="button" data-filter="buku" aria-pressed="false">Buku</button>',
-        '<button class="chip" type="button" data-filter="jurnal" aria-pressed="false">Jurnal</button>'
+        '<button class="chip" type="button" data-filter="buku" aria-pressed="false">Buku</button>'
       ];
 
       categories().forEach(function (cat) {

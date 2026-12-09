@@ -27,3 +27,10 @@ it('data keranjang memakai id string dan harga angka', function () {
         ->and($d['price'])->toBeInt()
         ->and($d['oldPrice'])->toBeInt();
 });
+
+it('tidak menyediakan filter jurnal di katalog', function () {
+    $this->get('/katalog')->assertOk()->assertDontSee('data-filter="jurnal"', false);
+
+    $js = file_get_contents(public_path('assets/js/katalog.js'));
+    expect($js)->not->toContain('data-filter="jurnal"');
+});
