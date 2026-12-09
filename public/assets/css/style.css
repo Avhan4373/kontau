@@ -1124,7 +1124,7 @@ html.js .reveal.is-visible {
 
 .doc-media {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 20px);
   margin-top: clamp(32px, 4.5vw, 56px);
 }
@@ -1132,7 +1132,9 @@ html.js .reveal.is-visible {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
+  background: var(--paper-2);
   border: 1px solid var(--line);
 }
 
