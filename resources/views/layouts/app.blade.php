@@ -11,7 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="@yield('title', \App\Models\Setting::get('site_title', 'Kontau Publishing'))">
   <meta property="og:description" content="@yield('description', \App\Models\Setting::get('site_description', ''))">
-  <meta property="og:image" content="{{ asset_v(ltrim(\App\Models\Setting::get('og_image', '/assets/img/og-image.svg'), '/')) }}">
+  <meta property="og:image" content="{{ url(asset_v(ltrim(\App\Models\Setting::get('og_image', '/assets/img/og-image.svg'), '/'))) }}">
+  <meta property="og:url" content="{{ url()->current() }}">
 
   <link rel="icon" href="{{ asset_v('assets/img/favicon.svg') }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -9,6 +9,11 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
+// URL lama situs statis: /index.html, /tentang.html, /katalog.html → halaman baru (301).
+Route::get('/index.html', fn () => redirect('/', 301))->name('legacy.home');
+Route::get('/tentang.html', fn () => redirect('/tentang', 301))->name('legacy.about');
+Route::get('/katalog.html', fn () => redirect('/katalog', 301))->name('legacy.catalog');
+
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/tentang', AboutController::class)->name('about');

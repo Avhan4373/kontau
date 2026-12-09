@@ -18,3 +18,9 @@ it('robots menunjuk sitemap', function () {
 it('menampilkan 404 yang ramah', function () {
     $this->get('/halaman-tidak-ada')->assertNotFound()->assertSee('404');
 });
+
+it('mengalihkan URL html lama', function () {
+    $this->get('/index.html')->assertRedirect('/');
+    $this->get('/tentang.html')->assertRedirect('/tentang');
+    $this->get('/katalog.html')->assertRedirect('/katalog');
+});
