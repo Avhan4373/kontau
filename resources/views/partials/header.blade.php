@@ -1,0 +1,25 @@
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Kontau Publishing — beranda">
+      <span class="wordmark-mark" aria-hidden="true">K</span>
+      <span class="wordmark-text">Kontau <em>Publishing</em></span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a href="/" @if(request()->is('/'))aria-current="page"@endif>Beranda</a></li>
+        <li><a href="/tentang" @if(request()->is('tentang'))aria-current="page"@endif>Tentang</a></li>
+        <li><a href="/katalog" @if(request()->is('katalog', 'katalog/*'))aria-current="page"@endif>Katalog</a></li>
+        {{-- GANTI: arahkan ke URL OJS saat Jurnal KONTAU online --}}
+        <li><a href="{{ \App\Models\Setting::get('journal_url') ?: '/katalog#jurnal' }}">Jurnal</a></li>
+        <li><a href="/#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="visually-hidden">Buka menu</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder foto kegiatan">
+  <!-- GANTI: ganti berkas ini dengan foto kegiatan asli (rasio 4:3). -->
+  <rect width="800" height="600" fill="#EFEAE0"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#D8D0BF"/>
+  <g stroke="#B8912F" stroke-width="2" fill="none">
+    <circle cx="400" cy="268" r="46"/>
+    <path d="M354 268h92M400 222v92"/>
+  </g>
+  <text x="400" y="356" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#5A5C63">Foto kegiatan</text>
+  <text x="400" y="390" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" letter-spacing="2" fill="#8A8577">GANTI</text>
+</svg>

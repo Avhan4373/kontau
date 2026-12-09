@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Kontau Publishing">
+  <rect width="1200" height="630" fill="#F6F3EC"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#B8912F"/>
+  <rect x="80" y="96" width="56" height="56" rx="2" fill="#111A26"/>
+  <text x="108" y="138" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" fill="#F6F3EC">K</text>
+  <text x="152" y="138" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#111A26">Kontau Publishing</text>
+  <text x="80" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="74" fill="#111A26">Menerbitkan gagasan,</text>
+  <text x="80" y="386" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-style="italic" fill="#8A6A1F">menjangkau pembaca.</text>
+  <text x="80" y="470" font-family="Arial, sans-serif" font-size="26" fill="#5A5C63">Buku · Jurnal · Pengetahuan</text>
+  <text x="80" y="540" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#8A6A1F">ISBN · DOI · AKSES TERBUKA</text>
+</svg>
