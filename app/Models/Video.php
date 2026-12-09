@@ -29,4 +29,16 @@ class Video extends Model
     {
         return $query->where('is_published', true);
     }
+
+    /**
+     * URL embed dari berbagai bentuk tautan YouTube; null bila tak dikenali.
+     */
+    public function embedUrl(): ?string
+    {
+        if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{6,})~', (string) $this->youtube_url, $m)) {
+            return 'https://www.youtube.com/embed/' . $m[1];
+        }
+
+        return null;
+    }
 }
