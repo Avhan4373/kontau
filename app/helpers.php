@@ -13,3 +13,11 @@ if (! function_exists('asset_v')) {
         return '/' . ltrim($path, '/') . ($version ? '?v=' . $version : '');
     }
 }
+
+if (! function_exists('setting')) {
+    /** Ambil nilai pengaturan situs (tabel settings). */
+    function setting(string $key, mixed $default = null): mixed
+    {
+        return \App\Models\Setting::get($key, $default);
+    }
+}
