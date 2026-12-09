@@ -94,7 +94,12 @@
 
       <div class="doc-media">
         @forelse ($photos as $photo)
-          <img src="{{ media_v($photo->image) }}" alt="{{ $photo->caption ?: 'Foto kegiatan Kontau Publishing' }}" width="800" height="600" loading="lazy">
+          <figure>
+            <img src="{{ media_v($photo->image) }}" alt="{{ $photo->caption ?: 'Foto kegiatan Kontau Publishing' }}" width="800" height="600" loading="lazy">
+            @if ($photo->caption)
+              <figcaption>{{ $photo->caption }}</figcaption>
+            @endif
+          </figure>
         @empty
           <img src="{{ asset_v('assets/img/foto-placeholder.svg') }}" alt="Foto kegiatan Kontau Publishing" width="800" height="600" loading="lazy">
           <img src="{{ asset_v('assets/img/foto-placeholder.svg') }}" alt="" width="800" height="600" loading="lazy">

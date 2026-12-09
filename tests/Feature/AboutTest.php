@@ -35,3 +35,18 @@ it('menampilkan foto hasil unggahan dari disk public', function () {
         ->assertOk()
         ->assertSee('/storage/photos/uji.jpg', false);
 });
+
+it('menampilkan judul foto di bawah gambar', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    \Illuminate\Support\Facades\Storage::disk('public')->put('photos/berjudul.jpg', 'dummy');
+
+    Photo::factory()->create([
+        'image' => 'photos/berjudul.jpg',
+        'caption' => 'Kegiatan editor',
+        'is_published' => true,
+    ]);
+
+    $this->get('/tentang')
+        ->assertOk()
+        ->assertSee('<figcaption>Kegiatan editor</figcaption>', false);
+});
