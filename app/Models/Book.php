@@ -54,7 +54,8 @@ class Book extends Model
     public function catalogData(): array
     {
         return [
-            'id' => $this->id,
+            // id string: cocokkan dengan nilai atribut data-add di HTML.
+            'id' => (string) $this->id,
             'slug' => $this->slug,
             'title' => $this->title,
             'author' => $this->author,
