@@ -1,0 +1,16 @@
+[Unit]
+Description=Kontau Publishing CMS (Laravel, 127.0.0.1:8000)
+After=network.target
+# Disk DATA1 di-mount oleh udisks; tunggu mount-nya sebelum start.
+RequiresMountsFor=/media/avhan/DATA1
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/media/avhan/DATA1/PROGRAM/RUMAH JURNAL/kontau-cms
+ExecStart=/usr/bin/php artisan serve --host=127.0.0.1 --port=8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
