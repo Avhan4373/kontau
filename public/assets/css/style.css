@@ -270,6 +270,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--ink);
 }
 
+/* Topbar transparan overlay hero beranda (pola referensi) */
+body.page-home .site-header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: transparent;
+}
+body.page-home .wordmark,
+body.page-home .nav a {
+  color: rgba(255, 255, 255, 0.95);
+}
+body.page-home .wordmark-text em,
+body.page-home .nav a:hover,
+body.page-home .nav a[aria-current="page"] {
+  color: var(--gold);
+}
+body.page-home .wordmark-logo {
+  mix-blend-mode: normal;
+  background: #fff;
+  border-radius: 3px;
+  padding: 3px;
+  width: 48px;
+  height: 48px;
+}
+body.page-home .nav-toggle { border-color: rgba(255, 255, 255, 0.7); }
+body.page-home .nav-toggle-bar { background: #fff; }
+
+@media (max-width: 900px) {
+  /* Panel menu tetap gelap di atas latar krema saat dibuka */
+  body.page-home .nav.is-open a { color: var(--ink); }
+  body.page-home .nav.is-open a:hover,
+  body.page-home .nav.is-open a[aria-current="page"] { color: var(--gold-dark); }
+}
+
 /* ---------- Hero ---------- */
 .hero-actions {
   display: flex;
