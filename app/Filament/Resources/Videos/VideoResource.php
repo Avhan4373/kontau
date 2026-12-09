@@ -18,6 +18,12 @@ class VideoResource extends Resource
 {
     protected static ?string $model = Video::class;
 
+    protected static ?string $navigationLabel = 'Video';
+
+    protected static ?string $modelLabel = 'Video';
+
+    protected static ?string $pluralModelLabel = 'Video';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

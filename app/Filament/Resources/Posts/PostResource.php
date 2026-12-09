@@ -18,6 +18,12 @@ class PostResource extends Resource
 {
     protected static ?string $model = Post::class;
 
+    protected static ?string $navigationLabel = 'Tulisan';
+
+    protected static ?string $modelLabel = 'Tulisan';
+
+    protected static ?string $pluralModelLabel = 'Tulisan';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

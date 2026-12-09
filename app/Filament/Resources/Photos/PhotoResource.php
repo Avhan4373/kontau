@@ -18,6 +18,12 @@ class PhotoResource extends Resource
 {
     protected static ?string $model = Photo::class;
 
+    protected static ?string $navigationLabel = 'Foto';
+
+    protected static ?string $modelLabel = 'Foto';
+
+    protected static ?string $pluralModelLabel = 'Foto';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema
