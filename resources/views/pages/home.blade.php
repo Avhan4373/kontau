@@ -10,7 +10,7 @@
   {{-- Hero: satu gambar penuh, teks terpusat, satu tombol --}}
   <section class="hero hero--bg" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
-      <img src="{{ asset_v(setting('hero_image') ?: 'assets/img/hero-bg.svg') }}" alt="" width="1600" height="1000" fetchpriority="high">
+      <img src="{{ media_v(setting('hero_image'), 'assets/img/hero-bg.svg') }}" alt="" width="1600" height="1000" fetchpriority="high">
     </div>
 
     <div class="wrap hero-inner">
@@ -53,7 +53,7 @@
     <section class="about reveal" id="tentang" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <figure class="about-figure">
-          <img src="{{ asset_v($about->image ?: 'assets/img/foto-placeholder.svg') }}" alt="Kegiatan Kontau Publishing" width="800" height="600" loading="lazy">
+          <img src="{{ media_v($about->image, 'assets/img/foto-placeholder.svg') }}" alt="Kegiatan Kontau Publishing" width="800" height="600" loading="lazy">
         </figure>
 
         <header class="about-head">

@@ -20,3 +20,18 @@ it('tetap rapi tanpa foto/video', function () {
 
     $this->get('/tentang')->assertOk();
 });
+
+it('menampilkan foto hasil unggahan dari disk public', function () {
+    \Illuminate\Support\Facades\Storage::fake('public');
+    \Illuminate\Support\Facades\Storage::disk('public')->put('photos/uji.jpg', 'dummy');
+
+    Photo::factory()->create([
+        'image' => 'photos/uji.jpg',
+        'caption' => 'Foto uji',
+        'is_published' => true,
+    ]);
+
+    $this->get('/tentang')
+        ->assertOk()
+        ->assertSee('/storage/photos/uji.jpg', false);
+});

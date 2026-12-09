@@ -21,3 +21,26 @@ if (! function_exists('setting')) {
         return \App\Models\Setting::get($key, $default);
     }
 }
+
+if (! function_exists('media_v')) {
+    /**
+     * URL gambar hasil unggahan (disk public) atau aset statis di public/.
+     * Filament FileUpload menyimpan ke storage/app/public, jadi URL-nya /storage/...
+     */
+    function media_v(?string $path, string $fallback = ''): string
+    {
+        $path = ltrim((string) $path, '/');
+
+        if ($path === '') {
+            return asset_v(ltrim($fallback, '/'));
+        }
+
+        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+
+        if ($disk->exists($path)) {
+            return '/storage/' . $path . '?v=' . $disk->lastModified($path);
+        }
+
+        return asset_v($path);
+    }
+}
