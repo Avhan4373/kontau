@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
@@ -9,6 +10,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/tentang', AboutController::class)->name('about');
+
+Route::post('/kontak', ContactController::class)
+    ->middleware('throttle:10,1')
+    ->name('kontak.store');
 
 Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 

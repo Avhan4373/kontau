@@ -68,33 +68,26 @@
     reveals.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  /* ---------- Form kontak -> mailto ---------- */
+  /* ---------- Form kontak: validasi ringan, server yang menyimpan ---------- */
   var form = doc.getElementById('contact-form');
   var statusEl = doc.getElementById('form-status');
-
   if (form) {
-    // GANTI: alamat email tujuan form (samakan dengan yang tampil di halaman)
-    var CONTACT_EMAIL = 'halo@kontau.example';
-
     var fields = {
-      nama: doc.getElementById('cf-name'),
+      name: doc.getElementById('cf-name'),
       email: doc.getElementById('cf-email'),
-      kebutuhan: doc.getElementById('cf-need'),
-      pesan: doc.getElementById('cf-message')
+      subject: doc.getElementById('cf-need'),
+      body: doc.getElementById('cf-message')
     };
-
     var setStatus = function (message, kind) {
       if (!statusEl) return;
       statusEl.textContent = message;
       statusEl.className = 'form-status' + (kind ? ' is-' + kind : '');
     };
-
     var markInvalid = function (field, invalid) {
       if (!field) return;
       field.classList.toggle('is-invalid', invalid);
       field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
     };
-
     Object.keys(fields).forEach(function (key) {
       var field = fields[key];
       if (!field) return;
@@ -103,50 +96,35 @@
         setStatus('', '');
       });
     });
-
     form.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      var nama = fields.nama.value.trim();
+      var name = fields.name.value.trim();
       var email = fields.email.value.trim();
-      var kebutuhan = fields.kebutuhan.value;
-      var pesan = fields.pesan.value.trim();
+      var body = fields.body.value.trim();
       var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      markInvalid(fields.nama, !nama);
+      markInvalid(fields.name, !name);
       markInvalid(fields.email, !emailValid);
-      markInvalid(fields.pesan, !pesan);
-
-      if (!nama) {
+      markInvalid(fields.body, !body);
+      if (!name) {
+        event.preventDefault();
         setStatus('Nama belum diisi.', 'error');
-        fields.nama.focus();
+        fields.name.focus();
         return;
       }
       if (!emailValid) {
+        event.preventDefault();
         setStatus('Alamat email belum benar.', 'error');
         fields.email.focus();
         return;
       }
-      if (!pesan) {
+      if (!body) {
+        event.preventDefault();
         setStatus('Pesan masih kosong.', 'error');
-        fields.pesan.focus();
+        fields.body.focus();
         return;
       }
-
-      var subject = '[' + kebutuhan + '] Pesan dari ' + nama;
-      var body = 'Nama: ' + nama + '\n' +
-        'Email: ' + email + '\n' +
-        'Kebutuhan: ' + kebutuhan + '\n\n' +
-        pesan;
-
-      window.location.href = 'mailto:' + CONTACT_EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-
-      setStatus('Aplikasi email Anda akan terbuka dengan pesan yang sudah terisi. Kirim dari sana untuk menyelesaikan.', 'ok');
+      setStatus('Mengirim...', '');
     });
   }
-
   /* ---------- Tahun footer ---------- */
   var yearEl = doc.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

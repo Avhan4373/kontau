@@ -121,18 +121,24 @@
         </dl>
       </div>
 
-      <form class="contact-form" id="contact-form" novalidate>
+      <form class="contact-form" id="contact-form" method="post" action="{{ route('kontak.store') }}" novalidate>
+        @csrf
+        {{-- Honeypot: sembunyikan dari manusia, jangan diisi. --}}
+        <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+          <label for="cf-website">Website</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div class="field">
           <label for="cf-name">Nama</label>
-          <input id="cf-name" name="nama" type="text" autocomplete="name" required>
+          <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="120" required>
         </div>
         <div class="field">
           <label for="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" required>
         </div>
         <div class="field">
           <label for="cf-need">Kebutuhan</label>
-          <select id="cf-need" name="kebutuhan" required>
+          <select id="cf-need" name="subject" required>
             <option value="Naskah buku">Naskah buku</option>
             <option value="Artikel jurnal">Artikel jurnal</option>
             <option value="Lainnya">Lainnya</option>
@@ -140,11 +146,18 @@
         </div>
         <div class="field">
           <label for="cf-message">Pesan</label>
-          <textarea id="cf-message" name="pesan" rows="5" required></textarea>
+          <textarea id="cf-message" name="body" rows="5" maxlength="5000" required></textarea>
         </div>
         <button class="btn btn-primary btn-block" type="submit">Kirim pesan</button>
-        <p class="form-note">Form ini membuka aplikasi email Anda. Tidak ada data yang dikirim ke server.</p>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">Pesan tersimpan dan akan kami balas lewat email.</p>
+        @if (session('status'))
+          <p class="form-status is-ok" id="form-status" role="status" aria-live="polite">{{ session('status') }}</p>
+        @else
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        @endif
+        @error('email')
+          <p class="form-status is-error">Alamat email belum benar.</p>
+        @enderror
       </form>
     </div>
   </section>
