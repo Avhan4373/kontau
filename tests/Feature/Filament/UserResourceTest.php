@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
+use App\Filament\Resources\Users\UserResource;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
@@ -87,4 +88,29 @@ it('edit tanpa password tidak menimpa password lama', function () {
 
     expect(Hash::check('rahasia123', $target->fresh()->password))->toBeTrue()
         ->and($target->fresh()->name)->toBe('Nama Baru');
+});
+
+it('mengizinkan hapus akun lain', function () {
+    $this->actingAs(User::factory()->create());
+    $other = User::factory()->create();
+
+    expect(UserResource::canDeleteUser($other))->toBeTrue();
+});
+
+it('memblokir hapus akun sendiri', function () {
+    $me = User::factory()->create();
+    $this->actingAs($me);
+    User::factory()->create();
+
+    expect(UserResource::canDeleteUser($me))->toBeFalse();
+
+    Livewire::test(EditUser::class, ['record' => $me->getRouteKey()])
+        ->assertActionHidden('delete');
+});
+
+it('memblokir hapus akun terakhir', function () {
+    $me = User::factory()->create();
+    $this->actingAs($me);
+
+    expect(UserResource::canDeleteUser($me))->toBeFalse();
 });

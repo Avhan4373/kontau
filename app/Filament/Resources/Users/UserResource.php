@@ -44,4 +44,9 @@ class UserResource extends Resource
             'edit' => EditUser::route('/{record}/edit'),
         ];
     }
+
+    public static function canDeleteUser(User $user): bool
+    {
+        return ! $user->is(auth()->user()) && static::getModel()::count() > 1;
+    }
 }
